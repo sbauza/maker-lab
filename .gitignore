@@ -1,0 +1,11 @@
+# Ne versionner que le projet capteur_eau_temp_esp32 (pour l'instant)
+/*
+!/.gitignore
+!/README.md
+!/capteur_eau_temp_esp32/
+
+# Secrets locaux (identifiants WiFi/MQTT)
+capteur_eau_temp_esp32/secrets.h
+
+# Artefacts de compilation Arduino
+capteur_eau_temp_esp32/build/
