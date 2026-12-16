@@ -31,9 +31,9 @@ const int pinOpto_100 = 6;
 
 const int pinControleMode = 11;
 
-// Capteur DHT11
+// Capteur DHT21
 #define DHTPIN 1
-#define DHTTYPE DHT11
+#define DHTTYPE DHT21
 DHT dht(DHTPIN, DHTTYPE);
 
 // --- VARIABLES DE SUIVI ---
@@ -99,14 +99,14 @@ void envoyerWebhookDHT(float temp, float hum) {
       serializeJson(doc, requestBody);
 
       int httpResponseCode = http.POST(requestBody);
-      Serial.print("[DHT11] HTTP Response code: ");
+      Serial.print("[DHT21] HTTP Response code: ");
       Serial.println(httpResponseCode);
       if (httpResponseCode < 0) {
-        Serial.printf("[DHT11] Détail erreur : %s\n", http.errorToString(httpResponseCode).c_str());
+        Serial.printf("[DHT21] Détail erreur : %s\n", http.errorToString(httpResponseCode).c_str());
       }
       http.end();
     } else {
-      Serial.println("[DHT11] Échec initialisation http.begin()");
+      Serial.println("[DHT21] Échec initialisation http.begin()");
     }
   }
 }
@@ -130,7 +130,7 @@ void handleRoot() {
 
   html += "<div class='card'><h2>Climat Intérieur</h2>";
   if (isnan(derniereTemp) || isnan(derniereHum)) {
-    html += "<p style='color:red;'>Lecture DHT11 en attente...</p>";
+    html += "<p style='color:red;'>Lecture DHT21 en attente...</p>";
   } else {
     html += "<div class='temp'>" + String(derniereTemp, 1) + " °C</div>";
     html += "<p style='font-size:20px;'>Humidité : <b>" + String(derniereHum, 1) + " %</b></p>";
@@ -276,7 +276,7 @@ void loop() {
         envoyerWebhookDHT(derniereTemp, derniereHum);
       }
     } else {
-      Serial.println("Erreur de lecture sur le capteur DHT11 !");
+      Serial.println("Erreur de lecture sur le capteur DHT21 !");
     }
     dernierEnvoiDHT = millis();
   }

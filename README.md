@@ -12,14 +12,14 @@ soldered together.
 
 | Project | What it does | Stack |
 | --- | --- | --- |
-| [ESP32 Water level to NE274 + temperature for trailer](capteur_eau_temp_esp32/) | Water tank gauge for the trailer: 4 level probes (25 / 50 / 75 / 100 %), optocoupler outputs, DHT11 temperature & humidity, embedded web dashboard, Home Assistant webhooks | ESP32-S3, Arduino C++, OpenSCAD |
+| [ESP32 Water level to NE274 + temperature for trailer](capteur_eau_temp_esp32/) | Water tank gauge for the trailer: 4 level probes (25 / 50 / 75 / 100 %), optocoupler outputs, DHT21 temperature & humidity, embedded web dashboard, Home Assistant webhooks | ESP32-S3, Arduino C++, OpenSCAD |
 
 ### ESP32 Water level to NE274 + temperature for trailer
 
 - **Board**: Waveshare ESP32-S3-Zero
 - **Level sensing**: 4 probes at 25 / 50 / 75 / 100 %, each switching a PC817
   optocoupler to report a 10 kΩ load to the NE274 panel
-- **Climate**: DHT11 on GPIO 1 (temperature + humidity, sent every 30 s)
+- **Climate**: DHT21 on GPIO 1 (temperature + humidity, sent every 30 s)
 - **Network**: `WiFiMulti` across two known networks, automatic fallback to a
   `Caravane-Eau-Secours` access point when none is reachable
 - **UI**: web dashboard served on port 80, auto-refreshing every 10 s
